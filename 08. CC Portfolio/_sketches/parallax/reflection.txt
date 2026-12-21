@@ -1,0 +1,13 @@
+For this project, I didn't want to just pick a pre-existing pattern or design. I wanted to create an illusion that only works with code. I decided to use face tracking to create a false depth effect that looks like you're peering into your screen.
+
+In middle school, I remember spending hours downloading tons of parallax wallpapers for my Android phone. It would use the phone's gyroscope paired with layered images to create wallpapers that made it look as if there were an environment behind the screen, as if you could reach inside the phone and touch it for yourself.
+
+To recreate this effect, I started with the facial recognition model in ml5. Everything before and inside of the setup function is pretty standard boilerplate. It just fetches the model and waits for it to load into memory before doing anything else.
+
+Once we have a face in view confirmed by the if statement, we move on to some more computational geometry. I grab keypoint 6 from the face keypoints array. Keypoint number 6 sits just between the eyes, so it gives the most convincing effect. I also grab the width of the face, which we can use to estimate distance to the screen, the Z axis.
+
+I start by mapping the width to an inverted version of itself. This is to create the foreshortening effect. As you "peer in," the webcam sees your face getting wider. We make the back of the box smaller to look like you're reaching into it. As you pull away, the scene flattens.
+
+I center the box on keypoint 6 using some basic geometry. Using those values and some math, I can draw 4 quadrilaterals to follow the box and act as "walls" for the depth effect. And that completes the code! :-)
+
+I'd like to see effects like this used on websites to give them a more real, tactile feel. Amazon's failed Fire Phone did a version of this: using four cameras in each corner of the display, it tracked your face to create a pseudo-3D UI. The same principles are at work here, and I think it makes for a really intriguing experience.

@@ -1,0 +1,12 @@
+I draw this little face everywhere I can manage to. I like that it's drawn with one continuous line.
+For this project, I wanted to revisit it and explore this classroom doodle more through code.
+
+My initial sketch for this project was page full of these "one-line faces". After filling the page, I noticed how each face had its own slight variation in the proportions, depending on the speed it was drawn, pen pressure, range of motion in my arm, etc. I wanted to code a version of this sketch that constantly iterated on itself, so you can watch the process as it happens.
+
+The code starts with an array matrix of points, which I mapped out by tracing my reference face drawing with the pen tool in Figma.
+
+These points are piped into a function to draw the face. This code opens a spline curve object, then for each set of points in my array, it creates a spline vertex at that point, then closes the shape.
+
+What about all the entropy code? I start by mapping my mouse's X and Y position to an intensity scale (0 to 1). That multiplier is used to adjust the intensity of randomly calculated offsets according to the mouse's position. And, because X and Y are calculated seperately, you can make one axis completely random, and the other completely still. Fun! :-)
+
+Lastly, I added a "ghost trails" effect by drawing a semi-transparent background over each previous frame. I like this touch because it really emphasizes the point of this project for me: though slightly different, each drawing is a version of the same face, only slightly different in form each time.

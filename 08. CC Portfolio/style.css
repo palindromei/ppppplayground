@@ -1,0 +1,351 @@
+@import url('https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+    scrollbar-width: none;
+    letter-spacing: -0.03em;
+}
+
+body {
+    width: 100dvw;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    background-image: url(./_img/backgroundbw.png);
+    background-size: cover;
+    background-position: center;
+}
+
+.main {
+    aspect-ratio: 1;
+    display: grid;
+    box-sizing: border-box;
+    padding: 15px;
+    container-type: inline-size;
+}
+
+/* mobile ruleset */
+
+@media (max-aspect-ratio: 1/1) {
+    .main {
+        grid-template-columns: repeat(2, 50%);
+    }
+    .tile {
+        aspect-ratio: 1/1;
+    }
+    #title {
+        aspect-ratio: 2/1;
+    }
+}
+
+/* desktop ruleset */
+
+@media (min-aspect-ratio: 1/1) {
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .main {
+        height: 100dvh;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+}
+
+.tile {
+    background-color: transparent;
+    perspective: 1000px;
+    box-sizing: border-box;
+    margin: 5px;
+    container-type: inline-size;
+}
+
+.tile-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+}
+
+@media (any-hover: hover) {
+    #learn-more::before {
+        content: "Hover over ";
+    }
+
+    .tile:hover .tile-inner {
+        transform: rotateX(180deg);
+    }   
+}
+
+@media (any-hover: none) {
+    #learn-more::before {
+        content: "Tap ";
+    }
+
+    .tile:focus-within .tile-inner {
+        transform: rotateX(180deg);
+    }   
+}
+
+.tile-front, .tile-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;   
+    backface-visibility: hidden;
+}
+
+.tile-front {
+    background-color: #bbb;
+    color: black;
+    background-size: cover;
+    background-position: center;
+}
+
+#face {
+    background-image: url(./_img/pareidolia.jpg);
+}
+
+#clock {
+    background-image: url(./_img/settheory.jpg);
+}
+
+#parallax {
+    background-image: url(./_img/parallax.jpg);
+}
+
+#data-portrait {
+    background-image: url(./_img/dataportrait.png);
+}
+
+#parallax {
+    background-image: url(./_img/parallax.jpg);
+}
+
+#boids {
+    background-image: url(./_img/boids.png);
+}
+
+#exquisite {
+    background-image: url(./_img/ipodcat.png);
+}
+
+#hallways {
+    background-image: url(./_img/hallways.png);
+}
+
+.tile-back {
+    box-sizing: border-box;
+
+    background-color: #00968a;
+    color: white;
+    transform: rotateX(180deg);
+
+    padding: 8cqi;
+
+    display: flex;
+    width: inherit;
+    height: inherit;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.tile-back > h1 {
+    font-size: 15cqi;
+    font-weight: 700;
+}
+
+.tile-back > h2 {
+    font-size: 10cqi;
+    font-weight: 700;
+}
+
+.tile-back > h3 {
+    font-size: 6cqi;
+    font-weight: 500;
+}
+
+#title > .tile-inner > .tile-back > h1 {
+    font-weight: 700;
+    font-size: 6cqi;
+    line-height: 85%;
+    position: absolute;
+    top: 10%;
+    left: 4%;
+}
+
+#title > .tile-inner > .tile-back > p {
+    font-weight: 500;
+    font-size: 4cqi;
+    letter-spacing: normal;
+    line-height: 90%;
+    width: 85%;
+    position: absolute;
+    top: 25%;
+    left: 4%;
+}
+
+#title > .tile-inner > .tile-back > h6 {
+    font-weight: 700;
+    font-size: 3cqi;
+    letter-spacing: normal;
+    width: 85%;
+    position: absolute;
+    bottom: 10%;
+    left: 4%;
+}
+
+.tile-back > button {
+    width: 100%;
+    font-size: 6cqi;
+    letter-spacing: normal;
+    font-weight: 700;
+    margin-top: 5cqi;
+
+    background-color: #00968a;
+    color: white;
+    border-radius: 0;
+    border: 0.8cqi solid #ffffff;
+    padding-block: 2cqi;
+}
+
+.tile-back > button:hover {
+    background-color: white;
+    color: #00968a;
+}
+
+#title {
+    grid-column: 1 / 3;
+}
+
+#title > .tile-inner > .tile-front {
+    box-sizing: border-box;
+    background-color: #e91e63;
+    color: white;
+    font-size: 3cqi;
+}
+
+#title > .tile-inner > .tile-front > h1 {
+    font-weight: 700;
+    position: absolute;
+    top: 10%;
+    left: 4%;
+    line-height: 85%;
+}
+
+#title > .tile-inner > .tile-front > h3 {
+    font-weight: 500;
+    position: absolute;
+    bottom: 7%;
+    left: 4%;
+}
+
+#lightbox {
+    z-index: 1;
+    
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100dvw;
+    height: 100dvh;
+    background-color: #000000ab;
+    backdrop-filter: blur(3px);
+
+    box-sizing: border-box;
+
+    container-type: inline-size;
+
+    padding: 50px;
+
+    display: none;
+    justify-content: center;
+}
+
+
+
+#lightbox > #canvas {
+    aspect-ratio: 1/1;
+    background-color: white;
+    margin-right: 10px;
+}
+
+#canvas iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+#lightbox > .panel {
+    background-color: #00968a;
+
+    aspect-ratio: 1/2;
+
+    padding: 1em;
+
+    color: white;
+
+    position: relative;
+}
+
+#lightbox > .panel > .text > h1 {
+    font-size: 2.5em;
+}
+
+#lightbox > .panel > .text > h2 {
+    font-size: 1.5em;
+}
+
+#lightbox > .panel > .text > p {
+    font-size: 0.8em;
+    letter-spacing: normal;
+}
+
+#lightbox > .panel > button {
+    font-size: 0.5em;
+    letter-spacing: normal;
+    font-weight: 700;
+
+    background-color: #00968a;
+    color: white;
+    border-radius: 0;
+    border: 1px solid #ffffff;
+    padding-block: 0.5em;
+    padding-inline: 0.8em;
+
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+#lightbox > .panel > button:hover {
+    background-color: white;
+    color: #00968a;
+}
+
+#lightbox.show {
+    display: flex;
+}
+
+@media (max-aspect-ratio: 4/3) {
+    #lightbox {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #lightbox > .panel {
+        aspect-ratio: auto;
+    }
+
+    #lightbox > #canvas {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .text > h1 {
+        display: none;
+    }
+}

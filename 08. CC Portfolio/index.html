@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>*ppppplayground</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+</head>
+<body>
+    <div class="main">
+
+        <div class="tile" id="title" tabindex="0">
+            <div class="tile-inner">
+                <div class="tile-front">
+                    <h1>Hi! My name's Kit.<br> 
+                        Welcome to my ppppplayground.</h1>
+                    <h3 id="learn-more">any tile to learn more.</h3>
+                </div>
+                <div class="tile-back">
+                    <h1>Welcome to my ppppplayground.</h1>
+                    <p>
+                        This website showcases 8* different p5.js sketches
+                        that I made as part of my Critical Computation class
+                        at Parsons School of Design.<br><br>
+
+                        You can find more of my work over at www.cmorrow.net<br><br></p>
+                    <h6>*The 8th and final project was this very website!</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="1">
+            <div class="tile-inner">
+                <div class="tile-front" id="hallways"></div>
+                <div class="tile-back">
+                    <h1>01:</h1>
+                    <h2>Hallways</h2>
+                    <h3>A liminal space recreated in JavaScript</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/hallways/index.html"
+                    data-title="Hallways"
+                    data-desc="(Note: This sketch is not interactive.)">Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="2">
+            <div class="tile-inner">
+                <div class="tile-front" id="face"></div>
+                <div class="tile-back">
+                    <h1>02:</h1>
+                    <h2>Pareidolia</h2>
+                    <h3>Introduce entropy on a sketch of a face</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/face-generator/index.html"
+                    data-title="Pareidolia"
+                    data-desc="Move mouse left and right to increase horizontal entropy.
+                    
+                    Move mouse up and down to increase vertical entropy.
+
+                    Mobile users: tap the sketch in different places.
+                    
+                    Upper left corner is least intense. Bottom right corner is most intense.
+                    
+                    Press and hold anywhere to pause the animation."
+                    >Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="3">
+            <div class="tile-inner">
+                <div class="tile-front" id="clock"></div>
+                <div class="tile-back">
+                    <h1>03:</h1>
+                    <h2>Set-Theory Clock</h2>
+                    <h3>A clock with no numbers, only lights. Inspired by Dieter Binninger's "Mengenlehreuhr" in Berlin, Germany</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/set-theory-clock/index.html"
+                    data-title="Set-Theory Clock"
+                    data-desc="Inspired by Dieter Binninger's 'Mengenlehreuhr' in Berlin, Germany
+
+                    The yellow light at the top represents the seconds. It toggles between states every second. It's off for even seconds, and on for odd seconds.
+                    
+                    The middle two rows in red represent hours. Each light in the upper row represents five hours. Each light in the bottom row represents 1 hour.
+                    
+                    The bottom two rows in yellow represent the seconds. Like before, each light in the upper row represents 5 minutes, and each light in the lower row represents just 1 minute. The red lights in the upper row represent increments of 15, 30, and 45 minutes respectively."
+                    >Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="4">
+            <div class="tile-inner">
+                <div class="tile-front" id="exquisite"></div>
+                <div class="tile-back">
+                    <h1>04:</h1>
+                    <h2>iPod Cat</h2>
+                    <h3>An interactive "exquisite corpse" drawing</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/ipod-touch/index.html"
+                    data-title="iPod Cat"
+                    data-desc="Click the wheel to change faces.
+                    
+                    Move the mouse to sway the tail!">Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="5">
+            <div class="tile-inner">
+                <div class="tile-front" id="parallax"></div>
+                <div class="tile-back">
+                    <h1>05:</h1>
+                    <h2>Parallax</h2>
+                    <h3>A faux depth effect using your webcam and a local facial recognition model</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/parallax/index.html"
+                    data-title="Parallax"
+                    data-desc="This sketch requires webcam access. Please allow when prompted.
+
+                    Ensure your face is within view of the webcam. Not too far, not too close.
+
+                    Move your head around and enjoy the 'faux-depth' effect!"
+                    >Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="6">
+            <div class="tile-inner">
+                <div class="tile-front" id="data-portrait"></div>
+                <div class="tile-back">
+                    <h1>06:</h1>
+                    <h2>Say it Ain't So</h2>
+                    <h3>A neural net ranks 50 of my favorite songs based on emotion.</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/say-it-aint-so/index.html"
+                    data-title="Say it Ain't So"
+                    data-desc="'Say it Ain't So' is a data project in which I charted 50 of my favorite songs based on how positive or negative an AI thinks the lyrics are.
+
+                    I sampled 50 random songs from my 'Favorites' playlist by shuffling through it. The lyrics were funneled through ml5.js's sentiment classifier. The model tries to predict how positive or negative a piece of text is on a scale of 0 to 1.
+
+                    Songs are ordered by the AI's score along the X axis, with more 'negative' songs to the left, and more 'positive' songs to the right.
+                    Songs are sorted by word count along the Y axis, with least lyrics at the top and most lyrics at the bottom.
+                    
+                    Hover over a square to see more information."
+                    >Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile" tabindex="7">
+            <div class="tile-inner">
+                <div class="tile-front" id="boids"></div>
+                <div class="tile-back">
+                    <h1>07:</h1>
+                    <h2>Boids</h2>
+                    <h3>An interactive demo made with ml5.js</h3>
+                    <button type="button" class="launch"
+                    data-src="./_sketches/boid-segmentation/index.html"
+                    data-title="Boids"
+                    data-desc="This sketch requires webcam access. Please allow when prompted.
+                    
+                    Make sure your body is in view. Move around and watch the boids flock away from you!">Open Experiment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox" id="lightbox">
+            <div id="canvas">
+                <iframe id="sketch-frame" src="about:blank" frameborder="0"></iframe>
+            </div>
+
+            <div class="panel">
+                <div class="text">
+                    <!-- <h1>00:</h1> -->
+                    <h2 id="project-title">Project Title</h2>
+                    <p id="description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta deserunt dignissimos id tempora nam debitis quas eaque sit. Cumque necessitatibus laboriosam nam aspernatur qui ratione. Magni modi deleniti expedita maiores!</p>
+                </div>
+                
+                <button type="button" id="close" onclick="closeModal()">X</button>
+            </div>
+
+            
+        </div>
+
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
